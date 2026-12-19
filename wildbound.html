@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#17251e">
+  <meta name="description" content="Pixelwild — explore, befriend creatures and battle across a wild pixel world.">
+  <title>Pixelwild — Wildbound</title>
+  <link rel="stylesheet" href="wildbound.css">
+</head>
+<body>
+  <main class="game">
+    <header class="topbar">
+      <a class="brand" href="./"><span class="brand-mark">P</span> PIXELWILD <small>WILDBOUND</small></a>
+      <div class="top-actions"><span id="save-status">New adventure</span><button id="save-btn" class="small-btn">Save</button><button id="menu-btn" class="small-btn">Menu</button></div>
+    </header>
+    <section class="layout">
+      <div class="world-panel">
+        <div class="world-heading"><div><p class="eyebrow">THE GREENWILD REGION</p><h1 id="location-name">Meadow Trail</h1></div><span class="weather">☀ Clear skies</span></div>
+        <div class="scene-wrap">
+          <canvas id="world" width="960" height="600" aria-label="Top-down pixel adventure world"></canvas>
+          <div class="scene-tip" id="scene-tip">WASD / Arrow keys to move · Walk through tall grass to find wild creatures</div>
+        </div>
+        <div class="controls"><span><kbd>W A S D</kbd> Move</span><span><kbd>E</kbd> Interact</span><span><kbd>SPACE</kbd> Sprint</span><span>Touch: tap a direction</span></div>
+        <div class="touch-pad" aria-label="Touch movement controls"><button data-move="up">▲</button><div><button data-move="left">◀</button><button data-move="down">▼</button><button data-move="right">▶</button></div></div>
+      </div>
+      <aside class="side-panel">
+        <section class="trainer-card"><div class="trainer-icon">✦</div><div><p class="eyebrow">TRAIL EXPLORER</p><h2 id="trainer-name">Rookie</h2><p><span id="steps">0</span> steps travelled</p></div></section>
+        <section class="team-section"><div class="section-title"><h2>Your team</h2><span id="team-count">0 / 6</span></div><div id="party" class="party-list"><p class="empty">Choose your first companion to begin.</p></div></section>
+        <section class="bag-card"><div class="section-title"><h2>Satchel</h2><span>🎒</span></div><div class="bag-row"><span>Capture Orbs</span><strong id="orb-count">5</strong></div><div class="bag-row"><span>Trail Berries</span><strong id="berry-count">3</strong></div></section>
+        <section class="journal"><p class="eyebrow">FIELD JOURNAL</p><p id="journal-text">A new journey begins. Find a companion and explore the meadow.</p></section>
+      </aside>
+    </section>
+  </main>
+  <section id="starter-screen" class="overlay active"><div class="dialog starter-dialog"><p class="eyebrow">A NEW ADVENTURE</p><h1>Choose your first companion</h1><p class="sub">Every great journey starts with a friend.</p><div class="starter-grid">
+    <button class="starter-card" data-starter="spriglet"><span class="creature-art spriglet">♣</span><strong>Spriglet</strong><small>Leaf · Steady and curious</small></button>
+    <button class="starter-card" data-starter="cinderkit"><span class="creature-art cinderkit">✦</span><strong>Cinderkit</strong><small>Ember · Brave and lively</small></button>
+    <button class="starter-card" data-starter="bubbloon"><span class="creature-art bubbloon">◉</span><strong>Bubbloon</strong><small>Water · Gentle and clever</small></button>
+  </div></div></section>
+  <section id="battle-screen" class="overlay"><div class="dialog battle-dialog"><div class="battle-top"><span class="eyebrow">WILD ENCOUNTER</span><span id="battle-weather">MEADOW TRAIL</span></div><div class="battle-stage"><div class="wild-side"><div id="wild-art" class="battle-creature">✦</div><div class="health-card"><strong id="wild-name">Wild creature</strong><span id="wild-level">Lv. 3</span><div class="health-track"><i id="wild-health"></i></div><small id="wild-hp">HP 10 / 10</small></div></div><div class="battle-message" id="battle-message">A wild creature appeared!</div><div class="player-side"><div class="health-card"><strong id="ally-name">Your companion</strong><span id="ally-level">Lv. 5</span><div class="health-track"><i id="ally-health"></i></div><small id="ally-hp">HP 20 / 20</small></div><div id="ally-art" class="battle-creature ally-art">♣</div></div></div><div class="battle-actions"><button id="attack-btn" class="action primary">✨ Quick Strike</button><button id="orb-btn" class="action">◉ Throw Capture Orb <small id="orb-label">5 left</small></button><button id="berry-btn" class="action">🍓 Use Berry <small id="berry-label">3 left</small></button><button id="run-btn" class="action">↗ Retreat</button></div></div></section>
+  <section id="pause-screen" class="overlay"><div class="dialog pause-dialog"><p class="eyebrow">ADVENTURE PAUSED</p><h2>Take a breather</h2><button id="resume-btn" class="action primary">Continue exploring</button><button id="restart-btn" class="action">Start a new adventure</button><a class="back-link" href="./">Back to game library</a></div></section>
+  <div id="toast" role="status" class="toast"></div>
+  <script type="module" src="wildbound.js"></script>
+</body>
+</html>
